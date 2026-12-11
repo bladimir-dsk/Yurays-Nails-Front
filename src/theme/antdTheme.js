@@ -1,22 +1,35 @@
 /**
- * Tokens de tema para AntD, alineados con los colores
- * definidos en @theme dentro de src/index.css.
+ * Tokens de tema para AntD, alineados con la paleta
+ * "Nail Luxe" definida en @theme dentro de src/index.css.
  */
 export const antdTheme = {
   token: {
-    colorPrimary: "#4952e3",
-    colorPrimaryHover: "#3d3fc8",
-    colorPrimaryActive: "#3436a1",
-    borderRadius: 8,
+    colorPrimary: "#c2497d",
+    colorPrimaryHover: "#a83a68",
+    colorPrimaryActive: "#8a2f55",
+    colorInfo: "#c2497d",
+    borderRadius: 10,
+    borderRadiusLG: 16,
     fontFamily:
-      'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+      '"Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+    colorBgLayout: "#fdf6f9",
   },
   components: {
     Button: {
-      controlHeight: 40,
+      controlHeight: 42,
+      fontWeight: 600,
     },
     Input: {
-      controlHeight: 40,
+      controlHeight: 44,
+    },
+    Card: {
+      borderRadiusLG: 16,
+    },
+    Table: {
+      borderRadiusLG: 16,
+    },
+    Modal: {
+      borderRadiusLG: 20,
     },
   },
 };

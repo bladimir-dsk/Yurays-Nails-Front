@@ -67,8 +67,8 @@ export default function SaleDetailModal({ open, onClose, sale, loading }) {
               loading={printing}
               onClick={handlePrint}
               style={{
-                backgroundColor: "var(--color-coffee-400)",
-                borderColor: "var(--color-coffee-400)",
+                backgroundColor: "var(--color-nail-400)",
+                borderColor: "var(--color-nail-400)",
               }}
             >
               Imprimir ticket

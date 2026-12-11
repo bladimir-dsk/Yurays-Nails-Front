@@ -7,8 +7,8 @@ import { Navbar } from "@/components/Navbar";
 const { Sider, Content } = Layout;
 const { useBreakpoint } = Grid;
 
-const SIDER_WIDTH = 230;
-const SIDER_WIDTH_COLLAPSED = 80;
+const SIDER_WIDTH = 250;
+const SIDER_WIDTH_COLLAPSED = 84;
 
 export function DashboardLayout() {
   const screens = useBreakpoint();
@@ -37,28 +37,41 @@ export function DashboardLayout() {
           zIndex: 100,
           display: "flex",
           flexDirection: "column",
-          // capuchino suave, no negro-marrón intenso
           background:
-            "linear-gradient(180deg, var(--color-coffee-400) 0%, var(--color-coffee-300) 100%)",
+            "linear-gradient(180deg, var(--color-nail-950) 0%, var(--color-nail-900) 55%, var(--color-nail-800) 100%)",
         }}
       >
-        <div className="flex h-16 shrink-0 items-center justify-center gap-2 border-b border-coffee-200/20 px-2 bg-black">
+        {/* Brillo superior sutil */}
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-40"
+          style={{
+            background:
+              "radial-gradient(60% 100% at 50% 0%, rgba(194,73,125,0.35), transparent 70%)",
+          }}
+        />
+
+        <div className="relative flex h-20 shrink-0 items-center justify-center gap-2 border-b border-white/10 px-3">
           <img
             src="/YNS.png"
             alt="Yuray's Nails"
             className={
-              collapsed ? "h-8 w-8 object-contain" : "h-9 w-9 object-contain"
+              collapsed ? "h-9 w-9 object-contain" : "h-10 w-10 object-contain"
             }
           />
           {!collapsed && (
-            <span className="text-lg font-semibold tracking-tight text-white">
-              YURAY'S NAILS
-            </span>
+            <div className="flex flex-col leading-tight">
+              <span className="font-display text-lg font-semibold tracking-wide text-white">
+                Yuray's Nails
+              </span>
+              <span className="text-[10px] font-medium uppercase tracking-[0.3em] text-nail-300">
+                Studio
+              </span>
+            </div>
           )}
         </div>
 
         {/* flex-1 + min-h-0 es clave para que el Navbar no se desborde y genere scroll en la página */}
-        <div className="min-h-0 flex-1">
+        <div className="relative min-h-0 flex-1">
           <Navbar onNavigate={() => isMobile && setCollapsed(true)} />
         </div>
       </Sider>
@@ -69,7 +82,8 @@ export function DashboardLayout() {
           style={{
             position: "fixed",
             inset: 0,
-            background: "rgba(0,0,0,0.45)",
+            background: "rgba(20, 5, 12, 0.55)",
+            backdropFilter: "blur(2px)",
             zIndex: 90,
           }}
         />
@@ -81,17 +95,18 @@ export function DashboardLayout() {
           left: isMobile
             ? collapsed
               ? 12
-              : SIDER_WIDTH - 14
+              : SIDER_WIDTH - 16
             : collapsed
               ? SIDER_WIDTH_COLLAPSED
               : SIDER_WIDTH,
-          top: 32,
+          top: 40,
           position: isMobile ? "fixed" : "absolute",
-          transition: "left 0.2s",
-          background: "var(--color-coffee-50)",
-          borderColor: "var(--color-coffee-300)",
+          transition: "left 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
+          background: "#ffffff",
+          borderColor: "var(--color-nail-200)",
+          boxShadow: "0 8px 20px -6px rgba(61, 21, 40, 0.25)",
         }}
-        className="z-110 flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border shadow-md text-coffee-700 hover:text-coffee-900"
+        className="z-110 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border text-nail-600 hover:border-nail-400 hover:text-nail-500"
       >
         {collapsed ? (
           <MenuUnfoldOutlined style={{ fontSize: 12 }} />
@@ -101,7 +116,7 @@ export function DashboardLayout() {
       </button>
 
       <Layout style={{ marginLeft: isMobile ? 0 : undefined }}>
-        <Content className="bg-coffee-50 p-3 sm:p-6 dark:bg-black dark:text-white">
+        <Content className="bg-nail-50 p-3 sm:p-6 dark:bg-nail-950 dark:text-nail-100">
           <Outlet />
         </Content>
       </Layout>
