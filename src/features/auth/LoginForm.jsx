@@ -1,5 +1,5 @@
 import React from "react";
-import { Form, Input, Button, Checkbox } from "antd";
+import { Form, Input, Button } from "antd";
 import { MailOutlined, LockOutlined } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
 
@@ -36,11 +36,11 @@ export function LoginForm() {
       layout="vertical"
       onFinish={handleFinish}
       requiredMark={false}
-      className="coffee-form flex flex-col"
+      className="nail-form flex flex-col"
     >
       <Form.Item
         label={
-          <span className="text-coffee-700 dark:text-coffee-200">
+          <span className="font-medium text-nail-700 dark:text-nail-200">
             Correo electrónico
           </span>
         }
@@ -51,7 +51,7 @@ export function LoginForm() {
         ]}
       >
         <Input
-          prefix={<MailOutlined className="text-coffee-400" />}
+          prefix={<MailOutlined className="text-nail-400" />}
           placeholder="tucorreo@ejemplo.com"
           autoFocus
           size="large"
@@ -60,7 +60,7 @@ export function LoginForm() {
 
       <Form.Item
         label={
-          <span className="text-coffee-700 dark:text-coffee-200">
+          <span className="font-medium text-nail-700 dark:text-nail-200">
             Contraseña
           </span>
         }
@@ -71,23 +71,20 @@ export function LoginForm() {
         ]}
       >
         <Input.Password
-          prefix={<LockOutlined className="text-coffee-400" />}
+          prefix={<LockOutlined className="text-nail-400" />}
           placeholder="••••••••"
           size="large"
         />
       </Form.Item>
 
-      <Form.Item className="mb-0">
+      <Form.Item className="mb-0 mt-2">
         <Button
           type="primary"
           htmlType="submit"
           block
           size="large"
           loading={isLoading}
-          style={{
-            backgroundColor: "var(--color-coffee-400)",
-            borderColor: "var(--color-coffee-400)",
-          }}
+          className="!h-12 !rounded-xl !text-base"
         >
           {isLoading ? "Ingresando..." : "Iniciar sesión"}
         </Button>

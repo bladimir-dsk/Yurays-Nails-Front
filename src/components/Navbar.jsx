@@ -60,17 +60,17 @@ export function Navbar({ onNavigate }) {
             navigate(key);
             onNavigate?.();
           }}
-          className="coffee-menu border-none bg-transparent"
+          className="nail-menu border-none bg-transparent"
           style={{ background: "transparent" }}
         />
       </div>
 
-      <div className="flex shrink-0 items-center justify-between border-t border-coffee-200/20 px-3 py-3 mt-10">
+      <div className="relative flex shrink-0 items-center justify-between border-t border-white/10 px-4 py-3">
         <Button
           type="text"
           icon={isDark ? <BulbFilled /> : <BulbOutlined />}
           onClick={toggleTheme}
-          style={{ color: "var(--color-coffee-100)" }}
+          className="!text-nail-200 hover:!text-white"
         />
 
         <Popconfirm
@@ -82,7 +82,7 @@ export function Navbar({ onNavigate }) {
           <Button
             type="text"
             icon={<LogoutOutlined />}
-            style={{ color: "var(--color-coffee-100)" }}
+            className="!text-nail-200 hover:!text-white"
           ></Button>
         </Popconfirm>
       </div>

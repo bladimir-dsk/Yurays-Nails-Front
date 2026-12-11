@@ -83,7 +83,7 @@ export default function ProductTable({
         </div>
       ),
       filterIcon: (filtered) => (
-        <SearchOutlined style={{ color: filtered ? "#1890ff" : undefined }} />
+        <SearchOutlined style={{ color: filtered ? "#c2497d" : undefined }} />
       ),
       onFilter: (value, record) =>
         record.name

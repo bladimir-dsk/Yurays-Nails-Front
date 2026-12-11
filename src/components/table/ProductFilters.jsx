@@ -66,8 +66,8 @@ export default function ProductFilters({ onFilter }) {
 
       <Button
         style={{
-          backgroundColor: "var(--color-coffee-400)",
-          borderColor: "var(--color-coffee-400)",
+          backgroundColor: "var(--color-nail-400)",
+          borderColor: "var(--color-nail-400)",
         }}
         type="primary"
         icon={<SearchOutlined />}

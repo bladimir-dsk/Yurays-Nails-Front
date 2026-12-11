@@ -342,8 +342,8 @@ export default function NewSalePage() {
           <Button
             type="primary"
             style={{
-              backgroundColor: "var(--color-coffee-400)",
-              borderColor: "var(--color-coffee-400)",
+              backgroundColor: "var(--color-nail-400)",
+              borderColor: "var(--color-nail-400)",
             }}
             size="large"
             disabled={cart.length === 0}
@@ -365,8 +365,8 @@ export default function NewSalePage() {
           <Button
             key="confirm"
             style={{
-              backgroundColor: "var(--color-coffee-400)",
-              borderColor: "var(--color-coffee-400)",
+              backgroundColor: "var(--color-nail-400)",
+              borderColor: "var(--color-nail-400)",
             }}
             type="primary"
             loading={savingSale}

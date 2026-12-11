@@ -5,43 +5,57 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-.coffee-menu.ant-menu-dark {
+/* Menú lateral sobre fondo berenjena: rosa empolvado y dorado suave */
+.nail-menu.ant-menu-dark {
   background: transparent !important;
 }
 
-.coffee-menu.ant-menu-dark .ant-menu-item,
-.coffee-menu.ant-menu-dark .ant-menu-submenu-title {
-  color: var(--color-coffee-100);
+.nail-menu.ant-menu-dark .ant-menu-item,
+.nail-menu.ant-menu-dark .ant-menu-submenu-title {
+  color: var(--color-nail-200);
 }
 
-.coffee-menu.ant-menu-dark .ant-menu-item:hover,
-.coffee-menu.ant-menu-dark .ant-menu-submenu-title:hover {
+.nail-menu.ant-menu-dark .ant-menu-item:hover,
+.nail-menu.ant-menu-dark .ant-menu-submenu-title:hover {
   color: #fff !important;
   background-color: rgba(255, 255, 255, 0.08) !important;
 }
 
-.coffee-menu.ant-menu-dark .ant-menu-item-selected {
-  background-color: var(--color-coffee-300) !important;
-  color: var(--color-coffee-900) !important;
+.nail-menu.ant-menu-dark .ant-menu-item-selected {
+  background: linear-gradient(
+    90deg,
+    var(--color-nail-500) 0%,
+    var(--color-nail-400) 100%
+  ) !important;
+  color: #fff !important;
+  font-weight: 600;
+  box-shadow: 0 6px 16px -6px rgba(194, 73, 125, 0.55);
 }
 
-.coffee-menu.ant-menu-dark .ant-menu-sub.ant-menu-inline {
-  background: rgba(0, 0, 0, 0.12) !important;
+.nail-menu.ant-menu-dark .ant-menu-sub.ant-menu-inline {
+  background: rgba(0, 0, 0, 0.18) !important;
 }
 
 @theme {
-  --color-coffee-50: #f5f0eb;
-  --color-coffee-100: #e8dcd0;
-  --color-coffee-200: #d3bda3;
-  --color-coffee-300: #b8996f;
-  --color-coffee-400: #9c7a4f;
-  --color-coffee-500: #7a5c3a;
-  --color-coffee-600: #5c4530;
-  --color-coffee-700: #453427;
-  --color-coffee-800: #33261e;
-  --color-coffee-900: #251b16;
-  --color-coffee-950: #16110d;
+  /* Paleta "Nail Luxe": blush → frambuesa → berenjena */
+  --color-nail-50: #fdf6f9;
+  --color-nail-100: #fbe7ef;
+  --color-nail-200: #f2d2e0;
+  --color-nail-300: #e7a9c2;
+  --color-nail-400: #c2497d;
+  --color-nail-500: #a83a68;
+  --color-nail-600: #8a2f55;
+  --color-nail-700: #6f2544;
+  --color-nail-800: #571e37;
+  --color-nail-900: #3d1528;
+  --color-nail-950: #220a16;
+
+  --font-sans:
+    "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, sans-serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
 }
+
 html,
 body,
 #root {
@@ -50,4 +64,12 @@ body,
 
 body {
   margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-nail-50);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-nail-200);
+  color: var(--color-nail-900);
 }

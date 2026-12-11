@@ -245,7 +245,7 @@ function TodayBoxes() {
             value={totals.open}
             hint={`${boxes.length} en total hoy`}
             icon={<ShopOutlined />}
-            color="#722ed1"
+            color="#8a2f55"
             loading={loading}
           />
         </Col>
@@ -275,7 +275,7 @@ function TodayBoxes() {
             value={totals.income - totals.expense}
             formatter={(v) => money(v)}
             icon={<WalletOutlined />}
-            color="#1677ff"
+            color="#c2497d"
             loading={loading}
           />
         </Col>
@@ -386,8 +386,8 @@ export default function DashboardPage() {
   return (
     <>
       <div className="mb-6">
-        <Title level={2} className="mb-0 text-xl sm:text-2xl">
-          PANEL
+        <Title level={2} className="mb-0 !font-display text-2xl sm:text-3xl">
+          Panel
         </Title>
         <Text type="secondary">Resumen de tu negocio</Text>
       </div>
@@ -425,7 +425,7 @@ export default function DashboardPage() {
               value={total_amount}
               formatter={(v) => money(v)}
               icon={<DollarOutlined />}
-              color="#1677ff"
+              color="#c2497d"
               loading={loadingDaily}
             />
           </Col>
@@ -473,7 +473,7 @@ export default function DashboardPage() {
                       type="monotone"
                       dataKey="total_amount"
                       name="Dinero"
-                      stroke="#1677ff"
+                      stroke="#c2497d"
                       strokeWidth={2}
                     />
                     <Line
@@ -534,7 +534,7 @@ export default function DashboardPage() {
                     <Bar
                       dataKey="total"
                       name="Total"
-                      fill="#1677ff"
+                      fill="#c2497d"
                       radius={[4, 4, 0, 0]}
                     />
                   </BarChart>
