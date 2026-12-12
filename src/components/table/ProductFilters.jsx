@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { CategoryApi } from "@/api/endpoints/categoryApi";
 
 export default function ProductFilters({ onFilter }) {
+  const [name, setName] = useState("");
   const [code, setCode] = useState("");
   const [idCategory, setIdCategory] = useState(undefined);
   const [categories, setCategories] = useState([]);
@@ -32,17 +33,27 @@ export default function ProductFilters({ onFilter }) {
   }, []);
 
   const handleSearch = () => {
-    onFilter?.({ code, id_category: idCategory });
+    onFilter?.({ name, code, id_category: idCategory });
   };
 
   const handleClear = () => {
+    setName("");
     setCode("");
     setIdCategory(undefined);
-    onFilter?.({ code: "", id_category: undefined });
+    onFilter?.({ name: "", code: "", id_category: undefined });
   };
 
   return (
     <Space wrap style={{ marginBottom: 16 }}>
+      <Input
+        placeholder="Buscar por nombre..."
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        onPressEnter={handleSearch}
+        allowClear
+        style={{ width: 200 }}
+      />
+
       <Input
         placeholder="Buscar por código..."
         value={code}

@@ -69,8 +69,8 @@ export default function ProductsPage() {
     loadProducts(1, pagination.limit, newFilters);
   };
 
-  const handleFilterTop = ({ code, id_category }) => {
-    const newFilters = { ...filters, code, id_category };
+  const handleFilterTop = ({ name, code, id_category }) => {
+    const newFilters = { ...filters, name, code, id_category };
     setFilters(newFilters);
     loadProducts(1, pagination.limit, newFilters);
   };
