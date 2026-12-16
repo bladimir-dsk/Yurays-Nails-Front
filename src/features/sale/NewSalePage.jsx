@@ -22,6 +22,7 @@ import React, { useRef, useState, useCallback } from "react";
 import { SaleApi } from "@/api/endpoints/saleApi";
 import { ProductApi } from "@/api/endpoints/productApi";
 import { getErrorMessage } from "@/utils/getErrorMessage";
+import { printSaleTicket } from "@/utils/printTicket";
 
 const { Title, Text } = Typography;
 
@@ -224,16 +225,46 @@ export default function NewSalePage() {
         })),
       };
 
-      const sale = await SaleApi.create(payload);
+      const created = await SaleApi.create(payload);
+      const createdSale = created.data || created;
+
+      const paid = Number(amountPaid);
+      const changeAmount = paid - total;
 
       notify.success(
         "Venta registrada",
-        `Folio: ${sale.sale_number} — Cambio: $${(Number(amountPaid) - total).toFixed(2)}`,
+        `Folio: ${createdSale.sale_number} — Cambio: $${changeAmount.toFixed(2)}`,
       );
+
+      // Traer el detalle completo para poder imprimir el ticket
+      let fullSale = createdSale;
+      if (!fullSale.details) {
+        try {
+          const res = await SaleApi.getById(createdSale.id_sale);
+          fullSale = res.data || res;
+        } catch {
+          // Si falla, intentamos imprimir con lo que devolvió el POST
+        }
+      }
 
       setCart([]);
       setPaymentModalOpen(false);
       setAmountPaid(null);
+
+      Modal.confirm({
+        title: "¿Desea imprimir el ticket?",
+        content: `Folio: ${fullSale.sale_number} — Total: $${Number(fullSale.total).toFixed(2)}`,
+        okText: "Sí, imprimir",
+        cancelText: "No",
+        onOk: () =>
+          printSaleTicket(fullSale, {
+            amountPaid: paid,
+            change: changeAmount,
+          }).catch((err) => {
+            console.error(err);
+            notify.error("No se pudo imprimir el ticket");
+          }),
+      });
     } catch (error) {
       notify.error("Error al guardar la venta", error.message);
     } finally {
