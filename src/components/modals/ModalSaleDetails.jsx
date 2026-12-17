@@ -10,7 +10,7 @@ import {
 } from "antd";
 import { PrinterOutlined } from "@ant-design/icons";
 import React from "react";
-import { printSaleTicket } from "@/utils/generateSaleTicket";
+import { printSaleTicket } from "@/utils/printTicket";
 
 const { Text } = Typography;
 
